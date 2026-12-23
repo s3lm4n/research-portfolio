@@ -27,13 +27,14 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Hanken+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
 <link rel="stylesheet" href="/assets/css/ink-core.css">
 <link rel="stylesheet" href="/assets/css/ink-home.css">
+<link rel="stylesheet" href="/assets/css/ink-milestone.css">
 <script>document.documentElement.classList.replace('no-js','js');</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Person",
   "name": "Selman Ali Dokumacı",
-  "jobTitle": "Independent Computational Biophysics Researcher",
+  "jobTitle": "Computational Biophysics Researcher",
   "url": "https://selmandokumaci.com/",
   "sameAs": [
     "https://github.com/s3lm4n",
@@ -104,7 +105,7 @@
     </h1>
 
     <p class="hero__note hand write-in" aria-hidden="true">
-      <span>independent researcher</span>
+      <span>researcher</span>
       <svg viewBox="0 0 120 70" width="96" height="56" fill="none"><path class="draw" pathLength="1" d="M6 8 C30 6 62 18 84 40 C92 48 98 56 104 62 M92 60 L105 63 L102 50" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </p>
 
@@ -208,10 +209,11 @@
           <text x="172" y="473" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" letter-spacing="1.1" fill="#93401F">SCHEMATIC · NOT TO SCALE</text>
         </g></g>
       </svg>
-      <figcaption id="plate-cap" class="hero__cap">fig. 0 — one line, two scales: a protonation-sensitive residue (MACS) and the 4 × 4 architectural baseline (MDX). Schematic only: not a structure, not a floorplan, not a validation result.</figcaption>
+      <figcaption id="plate-cap" class="hero__cap">fig. 0 — one line, two scales: a protonation-sensitive residue (MACS) and the 4 × 4 architectural baseline (MDX, not as built). Schematic only: not a structure, not a floorplan, not a validation result.</figcaption>
     </figure>
 
     <div class="hero__foot">
+      <p class="hero__news step-in"><a href="/mdx-project#fpga-bitstream"><span class="hero__news-stamp">New · 15 Dec 2026</span><span class="hero__news-text">MDX: First FPGA bitstream generated — advancing toward hardware validation <span aria-hidden="true">→</span></span></a></p>
       <p class="hero__lede step-in">A research folio on condition-responsive protein design and correctness-first molecular-dynamics hardware — evidence kept visible, speculation stamped as speculation.</p>
       <div class="hero__cta step-in">
         <a class="btn" href="#research">Enter the research <span aria-hidden="true">↘</span></a>
@@ -231,7 +233,7 @@
     </header>
     <div class="thesis__grid">
       <div class="thesis__text" data-ink-text>
-        <p>Independent researcher focusing on computational biophysics and molecular engineering.</p>
+        <p>Researcher focusing on computational biophysics and molecular engineering.</p>
         <p>Current work centers on designing condition-responsive protein systems using atomistic simulation, elastic network analysis, and thermodynamic modeling.</p>
       </div>
       <aside class="thesis__notes" aria-label="Margin notes">
@@ -291,19 +293,21 @@
           <ul class="stamps" aria-label="Status">
             <li class="stamp stamp--terra">Pre-silicon</li>
             <li class="stamp stamp--double">RTL sim</li>
+            <li class="stamp stamp--terra">First bitstream</li>
           </ul>
           <h3 class="folio__title"><a href="/mdx-project">MDX: Molecular Dynamics Accelerator</a></h3>
           <p class="folio__sub">A correctness-first, pre-silicon domain-specific accelerator architecture for classical molecular-dynamics workloads.</p>
           <p class="folio__hand hand">one nonbonded pair, F<sub>ij</sub>, every timestep</p>
+          <p class="folio__milestone"><strong>15 December 2026: first FPGA bitstream generated.</strong> A reduced-scope build on AMD Kintex UltraScale+ KU5P completed synthesis, placement and routing. Physical FPGA validation is pending. <a href="/mdx-project#fpga-bitstream">What was and was not verified</a></p>
           <dl class="folio__meta">
             <div><dt>Field</dt><dd>Scientific Computing</dd></div>
             <div><dt>Year</dt><dd>2026</dd></div>
-            <div><dt>Status</dt><dd>Pre-silicon</dd></div>
-            <div><dt>Evidence</dt><dd>RTL simulation evidence · Phase 8J.3B mapping</dd></div>
+            <div><dt>Status</dt><dd>Pre-silicon · first FPGA bitstream generated</dd></div>
+            <div><dt>Evidence</dt><dd>RTL simulation (bounded tests) · Phase 8J.3B mapping · FPGA implementation, not run on a board</dd></div>
           </dl>
           <p class="folio__links">
             <a class="folio__link" href="/mdx-project">Full project record <span aria-hidden="true">→</span></a>
-            <a class="folio__link folio__link--quiet" href="/mdx-sketchbook/">The Living Notebook · 12 plates <span aria-hidden="true">→</span></a>
+            <a class="folio__link folio__link--quiet" href="/mdx-sketchbook/">The Living Notebook · 12 plates + new entry <span aria-hidden="true">→</span></a>
           </p>
         </div>
         <p class="folio__cap">fig. 2 — notebook plate: two molecules, one nonbonded pair</p>
@@ -386,7 +390,7 @@
       <div class="night__about" id="about">
         <p class="sec__no sec__no--night"><span>§ 06</span></p>
         <h2 class="night__kicker" id="about-title">About</h2>
-        <p class="night__lead">Research conducted independently, with computational resources including local GPU workstations and high-performance computing access.</p>
+        <p class="night__lead">Research carried out on computational resources that include local GPU workstations and high-performance computing (HPC) access.</p>
       </div>
       <div class="night__contact" id="contact">
         <p class="sec__no sec__no--night"><span>§ 07</span></p>
@@ -401,7 +405,7 @@
       </div>
     </div>
     <footer class="foot">
-      <p>&copy; <span id="year">2026</span> Selman Ali Dokumacı · Independent Computational Biophysics Researcher</p>
+      <p>&copy; <span id="year">2026</span> Selman Ali Dokumacı · Computational Biophysics Researcher · <span class="site-release">Website v.1.0.01</span></p>
       <p class="foot__links"><a href="https://github.com/s3lm4n" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/selman-ali-dokumac%C4%B1-4a6ba630a/" target="_blank" rel="noopener noreferrer">LinkedIn</a></p>
     </footer>
   </section>

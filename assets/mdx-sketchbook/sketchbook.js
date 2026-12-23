@@ -21,7 +21,7 @@
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var STATIC = params.has('static') || reduce;
   if (STATIC) doc.classList.add('static');
-  var I18N = { en: { plate: 'Plate', toggleAnim: 'Animated view' }, tr: { plate: 'Levha', toggleAnim: 'Animasyonlu görünüm' } };
+  var I18N = { en: { plate: 'Plate', toggleAnim: 'Animated view', entry: 'Entry of 15 December 2026' }, tr: { plate: 'Levha', toggleAnim: 'Animasyonlu görünüm', entry: '15 Aralık 2026 kaydı' } };
   var L = I18N[doc.lang] || I18N.en;
 
   var $ = function (id) { return document.getElementById(id); };
@@ -207,7 +207,9 @@
     lastPan = -1; placeFrame(0);
 
     intro.style.transform = 'none';
-    var ir = intro.getBoundingClientRect(), last = intro.lastElementChild.getBoundingClientRect();
+    var ir = intro.getBoundingClientRect(), tail = intro.lastElementChild;
+    while (tail.previousElementSibling && !tail.getClientRects().length) tail = tail.previousElementSibling;   // the static view hides the cue
+    var last = tail.getBoundingClientRect();
     var x0, y0, w0;
     if (W / H >= 1) {
       x0 = Math.max(.53 * W, ir.right + .03 * W);
@@ -317,7 +319,7 @@
     var p = x > .5 ? nx : cur;
     if (p !== plate) {
       plate = p; count.textContent = (p < 10 ? '0' : '') + p + ' / 12';
-      prevB.setAttribute('aria-label', L.plate + ' ' + (p - 1)); nextB.setAttribute('aria-label', L.plate + ' ' + (p + 1));
+      prevB.setAttribute('aria-label', L.plate + ' ' + (p - 1)); nextB.setAttribute('aria-label', p < N ? L.plate + ' ' + (p + 1) : L.entry);
     }
   }
 
@@ -367,7 +369,7 @@
   function goTo(pos) { window.scrollTo({ top: top0 + pos * unit, behavior: 'smooth' }); }
   function goPlate(k) {
     if (k < 1) return goTo(0);
-    if (k > N) return document.getElementById('contents').scrollIntoView({ behavior: 'smooth' });
+    if (k > N) return document.getElementById('entry-2026-12-15').scrollIntoView({ behavior: 'smooth' });
     goTo(S[k].b + BUD[k][1] * .5);
   }
 
@@ -389,6 +391,8 @@
       window.addEventListener('resize', function () { if (layout()) render(0); layoutStatic(); });
       return;
     }
+    var linked = /^#plate-([1-9]|1[0-2])$/.exec(location.hash);      // a direct link to a plate opens on that plate
+    if (linked) window.scrollTo({ top: top0 + (S[+linked[1]].b + BUD[+linked[1]][1] * .5) * unit, behavior: 'instant' });
     readScroll(); cur = target; render(cur);
     doc.classList.add('ready');
     setTimeout(function () { settled = true; }, 3600);
@@ -403,7 +407,24 @@
     window.MDXSketchbook = { S: S, CAM: CAM, END: END, get pos() { return cur; }, render: render, goTo: goTo, goPlate: goPlate };
   }
 
+  /* the dated entry's drawing inks itself once; without this it is simply complete */
+  var entryFig = document.querySelector('.nbe__fig');
+  if (entryFig && !STATIC && 'IntersectionObserver' in window) {
+    var nbe = entryFig.closest('.nbe');
+    nbe.classList.add('will-draw');
+    new IntersectionObserver(function (es, io) {
+      if (es.some(function (e) { return e.isIntersecting; })) { nbe.classList.add('is-in'); io.disconnect(); }
+    }, { threshold: .35 }).observe(entryFig);
+  }
+
+  /* the top bar takes a paper ground as soon as the opening starts to scroll away beneath it */
+  var bar = document.querySelector('.nb-bar');
+  function barGround() { if (bar) bar.classList.toggle('is-solid', stage.getBoundingClientRect().top < -8); }
+  window.addEventListener('scroll', barGround, { passive: true });
+  window.addEventListener('resize', barGround);
+
   init();
+  barGround();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () {
     if (layout(true)) { for (var k in groups) groups[k].t = -1; sceneState = {}; if (STATIC) { render(0); layoutStatic(); } else { readScroll(); cur = target; render(cur); } }
   });

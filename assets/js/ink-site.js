@@ -23,6 +23,15 @@
   var y = document.getElementById('year');
   if (y) y.textContent = String(new Date().getFullYear());
 
+  /* ---------- in-page links: smooth scrolling once loaded and set in its fonts ---------- */
+  /* Until then a #fragment is jumped to directly, and the browser keeps that place through the font swap.
+     Event-driven and one-off: nothing here moves the page. */
+  function settle() {
+    var fonts = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+    fonts.then(function () { requestAnimationFrame(function () { doc.classList.add('is-settled'); }); });
+  }
+  if (document.readyState === 'complete') settle(); else window.addEventListener('load', settle, { once: true });
+
   /* ---------- masthead + drawer ---------- */
   var mast = document.querySelector('.mast');
   var toggle = document.querySelector('.mast__toggle');
