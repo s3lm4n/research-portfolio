@@ -1,6 +1,6 @@
 # Personal Research Portfolio Website
 
-Static research portfolio for Selman Ali Dokumacı, documenting independent research in computational biophysics, molecular dynamics simulation, free energy calculations, and condition-responsive macromolecular therapeutic design.
+Static research portfolio for Selman Ali Dokumacı, documenting research in computational biophysics, molecular dynamics simulation, free energy calculations, and condition-responsive macromolecular therapeutic design.
 
 The site is a bilingual (EN/TR) static research index: a researcher profile and research
 record on the homepage, web-native research dossiers for each project, and a technical
@@ -37,10 +37,11 @@ bibliography of supporting reports.
 ├── assets/css/ink-home.css     # Homepage composition
 ├── assets/css/ink-pages.css    # Dossier / report / 404 skin over the style.css components
 ├── assets/css/ink-notebook-bar.css  # Shared navigation inside the MDX Living Notebook
+├── assets/css/ink-milestone.css     # Website v.1.0.01: first FPGA bitstream milestone (hand-written)
 ├── assets/js/site-ui.js        # Scrollspy, share control, figure viewer
 ├── assets/js/ink-brush.js      # Procedural dry-brush engine (canvas)
 ├── assets/js/ink-site.js       # Masthead, reveals, brush marks, painted card borders
-├── assets/macs/, assets/mdx/   # Authentic project figures
+├── assets/macs/, assets/mdx/   # Project figures and illustrations
 ├── build_css.sh                # CSS build (bash)
 ├── build_python.py             # CSS build (python equivalent)
 ├── serve.py                    # Local preview with clean HTML URLs and custom 404
@@ -61,6 +62,22 @@ The preview server resolves clean URLs to the actual HTML files, redirects `.htm
 aliases to their public URLs, and serves the site’s 404 page with HTTP 404 for unknown
 routes. Python’s plain `http.server` does not resolve extensionless HTML routes and
 will return “File not found” when following project, report, or language links.
+
+## MDX Living Notebook: edit the published files with care
+
+`mdx-sketchbook/index.html`, `tr/mdx-sketchbook/index.html` and `assets/mdx-sketchbook/` were first
+produced by a local page generator under `src/mdx-sketchbook/`, which is **not tracked in this
+repository**. Later changes were made directly in the committed files (website v.1.0.01: the dated
+entry, the research note, the plate link targets, the top bar and `sketchbook.js`).
+**Running the old generator again will overwrite them.** Port those changes into the generator first,
+or review `git diff` line by line before keeping any regenerated output.
+
+## The MDX architecture illustration
+
+`assets/mdx/mdx1-architecture.png` (3840 x 2160) is a rendering of
+`assets/mdx/mdx1-architecture.svg`, which carries its own font subsets. To regenerate, open the SVG
+in a Chromium-based browser at 1920 x 1080 with a device scale factor of 2 and capture the page.
+It shows a concept, not what has been implemented; keep it free of implementation-status labels.
 
 ## Building the CSS
 

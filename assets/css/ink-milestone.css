@@ -1,0 +1,171 @@
+/* =====================================================================
+   Website v.1.0.01 — the first FPGA bitstream milestone.
+   Hand-written on purpose: assets/css/style.css is not rebuilt for this
+   release. Loads last on the homepage, the MDX dossier and the Living
+   Notebook (EN / TR) and only styles the elements added for the milestone.
+   Uses the token names shared by ink-core.css and sketchbook.css.
+   ===================================================================== */
+
+/* ---- 0 · notebook plate links without script ----
+   The target sits inside the "read the plate as text" disclosure, so following the link can open it.
+   The margin keeps the plate title, above the disclosure, clear of the top bar. */
+.plate-anchor { scroll-margin-top: 180px; }
+@media (max-width: 560px) { .plate-anchor { scroll-margin-top: 250px; } }      /* titles wrap to more lines */
+
+/* ---- 1 · homepage: handwritten note, latest-entry line and folio record ---- */
+/* the note is one word now: shift it by the lost width so the arrow tip stays where it was */
+.hero__note { margin-left: 4.28em; margin-top: -.3em; }
+html[lang="tr"] .hero__note { margin-left: 3.07em; margin-top: -.21em; }
+@media (max-width: 1100px) {
+  .hero__note { margin-top: calc(18px - .22em); }
+  html[lang="tr"] .hero__note { margin-top: calc(18px - .16em); }
+}
+
+.hero__news { margin: 0 0 16px; }
+.hero__news a {
+  display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; min-height: 44px;
+  font-size: .95rem; line-height: 1.4; color: var(--ink); text-decoration: none;
+}
+.hero__news-stamp {
+  font-family: var(--mono); font-size: .66rem; letter-spacing: .14em; text-transform: uppercase; white-space: nowrap;
+  color: var(--kiln); background: var(--wash); border: 1.2px solid currentColor; padding: 4px 9px 3px; transform: rotate(-1.2deg);
+}
+.hero__news-text { text-decoration: underline; text-decoration-color: var(--terra); text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.hero__news a:hover .hero__news-text { color: var(--kiln); }
+.js .hero__news { animation-delay: .4s; }
+
+.folio__milestone {
+  margin: 0 0 20px; padding: 2px 0 2px 14px; max-width: 52ch;
+  border-left: 3px solid var(--kiln); font-size: .95rem; line-height: 1.55; color: var(--graphite);
+}
+.folio__milestone strong { display: block; font-weight: 600; color: var(--ink); }
+.folio__milestone a { display: inline-block; min-height: 24px; color: var(--kiln); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+
+/* ---- 2 · dossier: title tag ---- */
+.ink-page .page-head .taglist .tag.tag--milestone {
+  color: var(--paper-hi); background: var(--kiln); border: 1.2px solid var(--kiln); text-decoration: none; transform: rotate(-.6deg);
+}
+.ink-page .page-head .taglist .tag.tag--milestone:hover { background: var(--sumi); border-color: var(--sumi); }
+
+/* ---- 3 · dossier: §00 milestone and its route ---- */
+.milestone__date { margin: 0 0 1rem; font-family: var(--mono); font-size: .74rem; letter-spacing: .08em; text-transform: uppercase; color: var(--kiln); }
+
+.route { list-style: none; margin: 1.75rem 0 0; padding: 0; max-width: var(--measure); }
+.route__step { position: relative; padding: 0 0 1.4rem 3rem; }
+.route__step::before {                                  /* station */
+  content: ""; position: absolute; z-index: 1; left: .55rem; top: .25rem; width: 15px; height: 15px;
+  border: 1.6px solid var(--ink); border-radius: 50% 46% 52% 48%; background: var(--ink);
+}
+.route__step::after {                                   /* leg to the next station */
+  content: ""; position: absolute; left: calc(.55rem + 6.7px); top: calc(.25rem + 17px); bottom: -.15rem; width: 1.6px; background: var(--ink);
+}
+.route__step:last-child { padding-bottom: 0; }
+.route__step:last-child::after { display: none; }
+.route__step:nth-last-child(2)::after { background: repeating-linear-gradient(to bottom, var(--graphite) 0 5px, transparent 5px 10px); }
+.route__step--bounded::before { background: repeating-linear-gradient(-45deg, var(--ink) 0 1.6px, var(--paper) 1.6px 4px); }
+.route__step--milestone::before { left: .42rem; width: 19px; height: 19px; background: var(--terra); border-color: var(--kiln); }
+.route__step--pending::before { background: var(--paper); border-style: dashed; border-color: var(--graphite); }
+.route__name { margin: 0; font-family: var(--serif); font-size: 1.35rem; line-height: 1.15; color: var(--sumi); }
+.route__state { margin: .2rem 0 0; font-family: var(--mono); font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; color: var(--kiln); }
+.route__step--pending .route__state { color: var(--graphite); }
+.route__scope { margin: .35rem 0 0; font-size: .92rem; line-height: 1.55; color: var(--graphite); }
+/* only the stations are stamped in; the text is never hidden */
+.js .route.is-in .route__step::before { animation: pop .36s steps(3, end) both; animation-delay: calc(var(--i, 0) * 130ms); }
+
+.milestone__bounds {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1px;
+  max-width: var(--measure); margin-top: 1.75rem; background: rgba(30, 28, 25, .14); border: 1px solid rgba(30, 28, 25, .14);
+}
+.milestone__bounds > div { background: var(--paper-hi); padding: 1rem 1.15rem; }
+.ink-page .milestone__bounds h3 { margin: 0 0 .45rem; font-family: var(--mono); font-weight: 400; font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; color: var(--kiln); }
+.milestone__bounds p { margin: 0; font-size: .92rem; line-height: 1.55; color: var(--graphite); }
+
+/* ---- 4 · dossier: implementation status sheet ---- */
+.fpga-sheet { margin: 0; max-width: var(--measure); border-top: 1.5px solid var(--ink); }
+.fpga-sheet > div {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: .2rem 1rem; align-items: baseline;
+  padding: .65rem .25rem; border-bottom: 1px dashed var(--rule-strong);
+}
+.fpga-sheet dt { font-family: var(--mono); font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.fpga-sheet dd { margin: 0; position: relative; padding-left: 1.25rem; font-size: .95rem; line-height: 1.45; color: var(--ink); }
+.fpga-sheet dd::before { content: ""; position: absolute; left: 0; top: .42em; width: .6rem; height: .6rem; border: 1.4px solid var(--ink); border-radius: 1px; }
+.fpga-sheet .is-done dd::before { background: var(--ink); }
+.fpga-sheet .is-analysed dd::before { border-color: var(--graphite); background: linear-gradient(90deg, var(--graphite) 50%, transparent 50%); }
+.fpga-sheet__sub { display: block; margin-top: .15rem; font-size: .84rem; line-height: 1.45; color: var(--graphite); }
+.fpga-sheet .is-pending dd::before { border-style: dashed; border-color: var(--graphite); }
+.fpga-sheet .is-info dd { padding-left: 0; }
+.fpga-sheet .is-info dd::before { display: none; }
+@media (max-width: 480px) { .fpga-sheet > div { grid-template-columns: 1fr; } }
+
+.ink-page .roadmap__group { margin: 1.5rem 0 .25rem; font-family: var(--mono); font-weight: 400; font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+
+/* ---- dossier: next-generation architecture (status, abstract sketch, roadmap link) ---- */
+.nextgen-status { margin: 0 0 1rem; }
+.nextgen-status__stamp {
+  display: inline-block; font-family: var(--mono); font-size: .68rem; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--kiln); border: 1.5px dashed currentColor; padding: 5px 10px 4px; transform: rotate(-1deg);
+}
+.nextgen-sketch { margin: 1.5rem 0 0; max-width: var(--measure); }
+.nextgen-sketch__svg { display: block; width: 100%; height: auto; overflow: visible; }
+.nextgen-sketch figcaption { margin-top: .5rem; }
+.ink-page .nextgen-back { margin: 1rem 0 0; }
+.nextgen-back a { display: inline-block; padding: 10px 0; }
+.stage__link { color: inherit; text-decoration: underline; text-decoration-color: var(--terra); text-underline-offset: 4px; }
+
+/* ---- 5 · website release label ---- */
+.site-release { font-family: var(--mono); font-size: .72rem; letter-spacing: .06em; white-space: nowrap; }
+
+/* ---- 6 · Living Notebook: link from the introduction ---- */
+.intro > .intro__news { margin: 14px 0 0; font-size: 13.5px; line-height: 1.4; animation-delay: .44s; }
+.intro > .intro__cue { animation-delay: 2.4s; }
+.intro__news a { display: inline-block; padding: 4px 0; color: var(--site-ink); text-decoration: underline; text-decoration-color: var(--terra); text-underline-offset: 4px; }
+.intro__news a:hover { color: var(--kiln); }
+
+/* ---- 7 · Living Notebook: the dated entry after the twelve plates ---- */
+.nbe {
+  position: relative; scroll-margin-top: 56px; color: var(--ink); font-family: var(--sans);
+  background-color: var(--paper); background-image: radial-gradient(circle, var(--dot) 1.1px, transparent 1.4px); background-size: 26px 26px;
+  padding: clamp(72px, 9vw, 120px) 16px clamp(8px, 2vw, 24px);
+}
+.nbe::before { content: ""; position: absolute; top: 0; bottom: 0; width: 1.6px; background: var(--terra); opacity: .85; }
+/* one margin rule for the entry and the contents, kept left of the 880px text column at every width
+   (at tablet widths 9vw alone runs through the text) */
+.nbe::before, .contents::before { left: min(clamp(20px, 9vw, 140px), max(32px, calc(50% - 426px))); }
+.nbe__inner { max-width: 880px; margin: 0 auto; padding-left: clamp(28px, 6vw, 40px); }
+.nbe__kicker { margin: 0; font-family: var(--mono); font-size: 12px; letter-spacing: .14em; line-height: 1.7; color: var(--graphite); }
+.nbe__title { margin: 14px 0 0; font-family: var(--serif); font-weight: 400; font-size: clamp(40px, 5.4vw, 64px); line-height: 1.02; letter-spacing: -.005em; }
+.nbe__hand { margin: 10px 0 0; font-family: var(--hand); font-weight: 500; font-size: 24px; line-height: 1.2; color: var(--kiln); transform: rotate(-1deg); transform-origin: left; }
+.nbe__stamps { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; padding: 0; }
+.nbe__stamps .stamp { white-space: normal; }
+.nbe__fig { margin: 28px 0 0; max-width: 560px; }
+.nbe__fig svg { display: block; width: 100%; height: auto; overflow: visible; }
+.nbe__fig .nbe__svg--tall { display: none; max-width: 300px; margin: 0 auto; }
+@media (max-width: 640px) { .nbe__fig .nbe__svg--wide { display: none; } .nbe__fig .nbe__svg--tall { display: block; } }
+.nbe__body { margin-top: 32px; border-top: 1.4px solid var(--ink); }
+.nbe__body > div { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 6px 24px; padding: 18px 0; border-bottom: 1px solid rgba(143, 137, 126, .55); }
+.nbe__body h3 { margin: 0; font-family: var(--serif); font-weight: 400; font-size: 23px; line-height: 1.15; }
+.nbe__body p { margin: 0; max-width: 60ch; font-size: 16px; line-height: 1.55; color: #3A3732; }
+.nbe__note { margin: 22px 0 0; max-width: 40em; font-family: var(--hand); font-weight: 500; font-size: 21px; line-height: 1.25; color: var(--graphite); }
+.nbe__more { margin: 14px 0 0; }
+.nbe__more a { display: inline-block; padding: 11px 0; line-height: 22px; font-size: 15px; font-weight: 500; color: var(--kiln); text-underline-offset: 4px; text-decoration-thickness: 1px; }
+@media (max-width: 640px) { .nbe__body > div { grid-template-columns: 1fr; } }
+
+/* the drawing inks itself once when it comes into view; complete without script or motion */
+.nbe.will-draw .nbe-draw { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.nbe.will-draw.is-in .nbe-draw { animation: nbe-draw .9s steps(11, end) forwards; }
+.nbe.will-draw.is-in .nbe-d2 { animation-delay: .5s; }
+.nbe.will-draw.is-in .nbe-d3 { animation-delay: 1s; }
+@keyframes nbe-draw { to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .nbe .nbe-draw { stroke-dasharray: none !important; stroke-dashoffset: 0 !important; animation: none !important; }
+}
+
+.nbe--note { padding-top: clamp(40px, 6vw, 72px); }
+.nbe--note .nbe__inner { border-top: 1px dashed rgba(143, 137, 126, .8); padding-top: 32px; }
+.nbe--note .nbe__title { font-size: clamp(32px, 4vw, 46px); }
+.nbe__text { margin: 18px 0 0; max-width: 60ch; font-size: 16px; line-height: 1.55; color: #3A3732; }
+
+.contents__entry { margin: 18px 0 0; }
+.contents__entry--note { margin-top: 0; }
+.contents__entry a { display: inline-block; padding: 10px 0; color: var(--kiln); font-weight: 500; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.nb-foot .site-release { color: var(--site-muted); }

@@ -27,13 +27,14 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Hanken+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
 <link rel="stylesheet" href="/assets/css/ink-core.css">
 <link rel="stylesheet" href="/assets/css/ink-home.css">
+<link rel="stylesheet" href="/assets/css/ink-milestone.css">
 <script>document.documentElement.classList.replace('no-js','js');</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Person",
   "name": "Selman Ali Dokumacı",
-  "jobTitle": "Bağımsız Hesaplamalı Biyofizik Araştırmacısı",
+  "jobTitle": "Hesaplamalı Biyofizik Araştırmacısı",
   "url": "https://selmandokumaci.com/tr/",
   "sameAs": [
     "https://github.com/s3lm4n",
@@ -104,7 +105,7 @@
     </h1>
 
     <p class="hero__note hand write-in" aria-hidden="true">
-      <span>bağımsız araştırmacı</span>
+      <span>araştırmacı</span>
       <svg viewBox="0 0 120 70" width="96" height="56" fill="none"><path class="draw" pathLength="1" d="M6 8 C30 6 62 18 84 40 C92 48 98 56 104 62 M92 60 L105 63 L102 50" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </p>
 
@@ -208,10 +209,11 @@
           <text x="172" y="473" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" letter-spacing="1.1" fill="#93401F">ŞEMATİK · ÖLÇEKSİZ</text>
         </g></g>
       </svg>
-      <figcaption id="plate-cap" class="hero__cap">şekil 0 — tek çizgi, iki ölçek: protonasyona duyarlı bir kalıntı (MACS) ve 4 × 4 mimari temel (MDX). Yalnızca şema: yapı değil, yerleşim planı değil, doğrulama sonucu değil.</figcaption>
+      <figcaption id="plate-cap" class="hero__cap">şekil 0 — tek çizgi, iki ölçek: protonasyona duyarlı bir kalıntı (MACS) ve 4 × 4 mimari temel (MDX; kurulu hâli değil). Yalnızca şema: yapı değil, yerleşim planı değil, doğrulama sonucu değil.</figcaption>
     </figure>
 
     <div class="hero__foot">
+      <p class="hero__news step-in"><a href="/tr/mdx-project#fpga-bitstream"><span class="hero__news-stamp">Yeni · 15 Ara 2026</span><span class="hero__news-text">MDX: İlk FPGA bitstream dosyası üretildi — donanım doğrulamasına doğru <span aria-hidden="true">→</span></span></a></p>
       <p class="hero__lede step-in">Koşula duyarlı protein tasarımı ve doğruluk-öncelikli moleküler dinamik donanımı üzerine bir araştırma dosyası — kanıt görünür, spekülasyon spekülasyon olarak damgalanır.</p>
       <div class="hero__cta step-in">
         <a class="btn" href="#research">Araştırmaya gir <span aria-hidden="true">↘</span></a>
@@ -231,7 +233,7 @@
     </header>
     <div class="thesis__grid">
       <div class="thesis__text" data-ink-text>
-        <p>Hesaplamalı biyofizik ve moleküler mühendislik üzerine odaklanan bağımsız araştırmacı.</p>
+        <p>Hesaplamalı biyofizik ve moleküler mühendislik üzerine odaklanan araştırmacı.</p>
         <p>Mevcut çalışmalar atomistik simülasyon, elastik ağ (elastic network) analizi ve termodinamik modelleme kullanarak koşula duyarlı protein sistemleri tasarlamaya odaklanmaktadır.</p>
       </div>
       <aside class="thesis__notes" aria-label="Kenar notları">
@@ -291,19 +293,21 @@
           <ul class="stamps" aria-label="Durum">
             <li class="stamp stamp--terra">Silikon öncesi</li>
             <li class="stamp stamp--double">RTL sim</li>
+            <li class="stamp stamp--terra">İlk <span lang="en">bitstream</span></li>
           </ul>
           <h3 class="folio__title"><a href="/tr/mdx-project">MDX: Moleküler Dinamik Hızlandırıcısı</a></h3>
           <p class="folio__sub">Klasik moleküler dinamik iş yükleri için tasarlanmış doğruluk-öncelikli, silikon öncesi, alana özgü bir hızlandırıcı mimarisi.</p>
           <p class="folio__hand hand">tek bağ dışı çift, F<sub>ij</sub>, her zaman adımında</p>
+          <p class="folio__milestone"><strong>15 Aralık 2026: İlk FPGA bitstream dosyası üretildi.</strong> Tasarımın kapsamı daraltılmış bir gerçekleştirimi, AMD Kintex UltraScale+ KU5P üzerinde sentez, yerleştirme ve yönlendirme aşamalarını tamamladı. Fiziksel FPGA doğrulaması henüz yapılmadı. <a href="/tr/mdx-project#fpga-bitstream">Neler doğrulandı, neler doğrulanmadı</a></p>
           <dl class="folio__meta">
             <div><dt>Alan</dt><dd>Bilimsel Hesaplama</dd></div>
             <div><dt>Yıl</dt><dd>2026</dd></div>
-            <div><dt>Durum</dt><dd>Silikon Öncesi</dd></div>
-            <div><dt>Kanıt</dt><dd>RTL simülasyon kanıtı · Aşama 8J.3B haritalaması</dd></div>
+            <div><dt>Durum</dt><dd>Silikon öncesi · ilk FPGA bitstream dosyası üretildi</dd></div>
+            <div><dt>Kanıt</dt><dd>RTL simülasyonu (sınırlı testler) · Aşama 8J.3B haritalaması · FPGA gerçekleştirimi (kartta çalıştırılmadı)</dd></div>
           </dl>
           <p class="folio__links">
             <a class="folio__link" href="/tr/mdx-project">Tam proje kaydı <span aria-hidden="true">→</span></a>
-            <a class="folio__link folio__link--quiet" href="/tr/mdx-sketchbook/">Yaşayan Defter · 12 levha <span aria-hidden="true">→</span></a>
+            <a class="folio__link folio__link--quiet" href="/tr/mdx-sketchbook/">Yaşayan Defter · 12 levha + yeni kayıt <span aria-hidden="true">→</span></a>
           </p>
         </div>
         <p class="folio__cap">şekil 2 — defter levhası: iki molekül, bir bağ dışı çift</p>
@@ -386,7 +390,7 @@
       <div class="night__about" id="about">
         <p class="sec__no sec__no--night"><span>§ 06</span></p>
         <h2 class="night__kicker" id="about-title">Hakkında</h2>
-        <p class="night__lead">Araştırmalar, yerel GPU iş istasyonları ve yüksek başarımlı hesaplama (HPC) erişimi dâhil olmak üzere bilgisayar kaynakları ile bağımsız olarak yürütülmektedir.</p>
+        <p class="night__lead">Araştırmalar, yerel GPU iş istasyonları ve yüksek başarımlı hesaplama (HPC) erişimi dâhil olmak üzere çeşitli hesaplama kaynaklarıyla yürütülmektedir.</p>
       </div>
       <div class="night__contact" id="contact">
         <p class="sec__no sec__no--night"><span>§ 07</span></p>
@@ -401,7 +405,7 @@
       </div>
     </div>
     <footer class="foot">
-      <p>&copy; <span id="year">2026</span> Selman Ali Dokumacı · Bağımsız Hesaplamalı Biyofizik Araştırmacısı</p>
+      <p>&copy; <span id="year">2026</span> Selman Ali Dokumacı · Hesaplamalı Biyofizik Araştırmacısı · <span class="site-release">Web sitesi v.1.0.01</span></p>
       <p class="foot__links"><a href="https://github.com/s3lm4n" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/selman-ali-dokumac%C4%B1-4a6ba630a/" target="_blank" rel="noopener noreferrer">LinkedIn</a></p>
     </footer>
   </section>

@@ -23,6 +23,10 @@
 .nbx__site a:hover::after, .nbx__site a:focus-visible::after { clip-path: inset(0 0 0 0); }
 .nbx .nb-lang { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: .08em; }
 
+/* Once the page scrolls beneath the bar it gets its own paper ground, so the links never sit on running text.
+   sketchbook.js sets .is-solid when the opening starts to leave; without script the ground is always there. */
+.nbx.is-solid, .no-js .nbx { background: #F6F1E7; box-shadow: 0 1px 0 #D4CBB8, 0 12px 22px -20px rgba(60, 45, 30, .6); pointer-events: auto; }
+
 /* small screens: a disclosure menu (no script needed) */
 .nbx__menu { display: none; position: relative; }
 .nbx__menu summary {
